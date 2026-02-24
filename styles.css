@@ -1,0 +1,203 @@
+/* Sidebar View */
+.similar-files-sidebar {
+	padding: 0;
+}
+
+.similar-files-header {
+	padding: 8px 12px;
+	font-weight: 600;
+	font-size: var(--font-ui-small);
+	color: var(--text-muted);
+	border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.similar-files-empty {
+	padding: 16px 12px;
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+	font-style: italic;
+}
+
+.similar-files-list {
+	padding: 4px 0;
+}
+
+.similar-files-row {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	padding: 6px 12px;
+	cursor: pointer;
+	border-radius: var(--radius-s);
+}
+
+.similar-files-row:hover {
+	background-color: var(--background-modifier-hover);
+}
+
+.similar-files-icon {
+	flex-shrink: 0;
+	color: var(--text-muted);
+	margin-top: 2px;
+}
+
+.similar-files-info {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+}
+
+.similar-files-name {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: var(--font-ui-small);
+	color: var(--text-normal);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.similar-files-badge {
+	flex-shrink: 0;
+	font-size: 10px;
+	padding: 1px 5px;
+	border-radius: var(--radius-s);
+	font-weight: 500;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+}
+
+.similar-files-badge-filename {
+	background-color: var(--background-modifier-border);
+	color: var(--text-muted);
+}
+
+.similar-files-badge-alias {
+	background-color: var(--color-accent);
+	color: var(--text-on-accent);
+	opacity: 0.85;
+}
+
+.similar-files-path {
+	font-size: var(--font-ui-smaller);
+	color: var(--text-faint);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	margin-top: 1px;
+}
+
+/* Hover Tooltip */
+.similar-files-tooltip {
+	z-index: var(--layer-popover);
+	background-color: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-m);
+	box-shadow: var(--shadow-s);
+	max-width: 350px;
+	max-height: 300px;
+	overflow-y: auto;
+	padding: 6px 0;
+}
+
+.similar-files-tooltip-title {
+	padding: 4px 10px 6px;
+	font-size: var(--font-ui-smaller);
+	font-weight: 600;
+	color: var(--text-muted);
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+}
+
+.similar-files-tooltip-list .similar-files-row {
+	padding: 4px 10px;
+}
+
+.similar-files-tooltip-list .similar-files-name {
+	font-size: var(--font-ui-smaller);
+}
+
+/* === Inline Section (bottom of notes) === */
+
+/* Override the preview sizer to be a flex column so appended children
+   flow below the content instead of to the right. This is the same
+   technique the Rich Foot plugin uses. */
+.markdown-reading-view .markdown-preview-sizer {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	min-height: 100% !important;
+}
+
+/* Prevent the override from breaking canvas/embed layouts */
+.canvas-node-content.markdown-embed .markdown-preview-sizer,
+.internal-embed .markdown-preview-sizer {
+	min-height: unset !important;
+}
+
+/* Base inline section styles */
+.similar-files-inline {
+	margin-top: 16px;
+	border-top: 1px solid var(--background-modifier-border);
+	padding-top: 0;
+	contain: layout style;
+}
+
+/* Reading mode: push to bottom of sizer, match content width */
+.markdown-preview-section > .similar-files-inline {
+	margin-top: auto !important;
+	padding-top: 16px;
+}
+
+/* Editing / live-preview mode: match editor content width */
+.cm-sizer > .similar-files-inline {
+	max-width: var(--max-width);
+	width: var(--line-width);
+	margin-inline: var(--content-margin) !important;
+	margin-top: 16px;
+}
+
+.similar-files-inline-header {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 0;
+	cursor: pointer;
+	user-select: none;
+	color: var(--text-muted);
+}
+
+.similar-files-inline-header:hover {
+	color: var(--text-normal);
+}
+
+.similar-files-inline-collapse-icon {
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+}
+
+.similar-files-inline-title {
+	font-size: var(--font-ui-small);
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+}
+
+.similar-files-inline-count {
+	font-size: var(--font-ui-smaller);
+	color: var(--text-faint);
+	background-color: var(--background-modifier-border);
+	padding: 0 5px;
+	border-radius: var(--radius-s);
+	line-height: 1.6;
+}
+
+.similar-files-inline-content {
+	padding-bottom: 8px;
+}
+
+.similar-files-inline-content.is-collapsed {
+	display: none;
+}

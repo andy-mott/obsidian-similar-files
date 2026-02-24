@@ -1,0 +1,10 @@
+{
+	"id": "similar-files",
+	"name": "Similar Files",
+	"version": "1.0.0",
+	"minAppVersion": "1.5.7",
+	"description": "Shows similarly-named files to help avoid duplicates. Surfaces alphabetically close filenames and aliases via a sidebar panel and file explorer hover tooltip.",
+	"author": "Andy Mott",
+	"authorUrl": "https://github.com/andy-mott",
+	"isDesktopOnly": false
+}
