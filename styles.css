@@ -49,13 +49,12 @@
 
 .similar-files-name {
 	display: flex;
-	align-items: center;
+	align-items: baseline;
 	gap: 6px;
 	font-size: var(--font-ui-small);
 	color: var(--text-normal);
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
+	flex-wrap: wrap;
+	word-break: break-word;
 }
 
 .similar-files-badge {
@@ -79,12 +78,21 @@
 	opacity: 0.85;
 }
 
+.similar-files-alias-of {
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+	margin-top: 1px;
+	word-break: break-word;
+}
+
+.similar-files-alias-of-arrow {
+	color: var(--text-faint);
+}
+
 .similar-files-path {
 	font-size: var(--font-ui-smaller);
 	color: var(--text-faint);
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
+	word-break: break-word;
 	margin-top: 1px;
 }
 

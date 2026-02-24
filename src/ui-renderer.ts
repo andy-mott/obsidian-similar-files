@@ -33,6 +33,12 @@ export function renderMatchList(
 		});
 		badgeEl.setText(match.source === "alias" ? "alias" : "name");
 
+		if (match.source === "alias") {
+			const fileNameEl = infoEl.createDiv({ cls: "similar-files-alias-of" });
+			fileNameEl.createSpan({ cls: "similar-files-alias-of-arrow", text: "↳ " });
+			fileNameEl.createSpan({ text: match.file.basename });
+		}
+
 		if (!options?.compact) {
 			const pathEl = infoEl.createDiv({ cls: "similar-files-path" });
 			pathEl.setText(match.file.path);
